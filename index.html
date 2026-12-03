@@ -1,126 +1,237 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Threadkeep: save, search and export your AI chats</title>
-<meta name="description" content="Threadkeep is a browser extension by SKILLMERC that keeps your AI chats in projects with a short brief, and saves and exports any chat as Markdown, text, JSON, PDF or Word. Everything stays in your browser. Free on Firefox Add-ons and the Chrome Web Store.">
-<link rel="icon" href="https://skillmerc.com/assets/touch.png">
+<meta name="description" content="Threadkeep keeps your AI chats in projects and saves or exports any chat as Markdown, text, JSON, PDF or Word. It stays in your browser. Free on Firefox and Chrome.">
+<link rel="canonical" href="https://threadkeep.skillmerc.com/">
+<link rel="icon" href="https://skillmerc.com/assets/store/threadkeep-311.png" type="image/png">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Threadkeep by SKILLMERC">
 <meta property="og:title" content="Threadkeep: save, search and export your AI chats">
 <meta property="og:description" content="Your AI chats in projects, each with a short brief you bring into a new chat in one click. Saves and exports too. Everything stays in your browser.">
 <meta property="og:url" content="https://threadkeep.skillmerc.com/">
-<meta property="og:image" content="https://skillmerc.com/assets/shots/threadkeep-311/1.jpg">
+<meta property="og:image" content="https://threadkeep.skillmerc.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Threadkeep: Every AI, one project. A Threadkeep project brief brought into a new chat.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Threadkeep: save, search and export your AI chats">
+<meta name="twitter:description" content="Your AI chats in projects, each with a short brief you bring into a new chat in one click. Everything stays in your browser.">
+<meta name="twitter:image" content="https://threadkeep.skillmerc.com/og.png">
 <style>
-:root{color-scheme:dark}
+/* SKILLMERC product kit v1 (brand/kit/tokens.css), dark roles, product accent plum (brand/kit/README.md: Threadkeep). Geist from skillmerc.com (served with CORS). */
+@font-face{font-family:"SK Geist";src:url("https://skillmerc.com/assets/fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"SK Geist Mono";src:url("https://skillmerc.com/assets/fonts/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;
+  --bg:#050506;--surface:#121215;--raised:#1b1b1f;--text:#f5f5f6;--muted:#a8a8b2;--faint:#8e8e98;--line:#2a2a30;--line-strong:#6b6b75;
+  --accent:#c995f5;--accent-hover:#d9b2f8;--accent-soft:#261531;--on-accent:#050506;--mark:#ff5a36;
+  --font:"SK Geist",Geist,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:"SK Geist Mono","Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:8px;--r-lg:12px;--ease:cubic-bezier(0.2,0.7,0.2,1)}
 *{box-sizing:border-box}
-body{margin:0;background:#0b0b0c;color:#e9e9ea;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:#ffd37a}
-header,main,footer{max-width:920px;margin:0 auto;padding:0 20px}
-header{padding-top:28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header .brand{font-weight:700;font-size:20px;color:#fff;text-decoration:none}
-header nav{display:flex;flex-wrap:wrap;gap:4px 16px}
-header nav a{color:#bbb;text-decoration:none;white-space:nowrap}
-header nav a:hover{color:#fff}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:48px 0 12px;color:#fff}
-h2{font-size:26px;margin:48px 0 10px;color:#fff;border-top:1px solid #222;padding-top:28px}
-.lead{font-size:20px;color:#cfcfd2}
-.cta{display:inline-block;margin:8px 10px 8px 0;padding:12px 20px;border-radius:10px;background:#ffd37a;color:#111;font-weight:600;text-decoration:none}
-.cta.alt{background:transparent;color:#fff;border:1px solid #555}
-.cta{transition:transform .15s ease,filter .15s ease}
-.cta:hover{filter:brightness(1.08)}
-.cta:active{transform:translateY(1px)}
-.cta:focus-visible{outline:2px solid #ffd37a;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.cta{transition:none}}
-.pills span{display:inline-block;margin:4px 6px 4px 0;padding:4px 10px;border:1px solid #333;border-radius:20px;font-size:14px;color:#bbb}
-.shot{margin:24px 0}
-.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #262628}
-.shot figcaption{margin-top:8px;font-size:15px;color:#bbb}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.shots figure{margin:0;background:#141416;border:1px solid #222;border-radius:10px;overflow:hidden}
-.shots img{width:100%;display:block}
-.shots figcaption{padding:10px 12px;font-size:14px;color:#bbb}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border-bottom:1px solid #262628;padding:8px 6px;text-align:left;vertical-align:top}
-th{color:#fff}
-.note{background:#141416;border:1px solid #262628;border-radius:10px;padding:14px 16px}
-footer{padding:40px 20px 60px;color:#999;font-size:15px;border-top:1px solid #222;margin-top:56px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:17px;letter-spacing:-0.01em}
+.brand img{width:28px;height:28px;border-radius:7px}
+nav.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav.links a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
+nav.links a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:0.92fr 1.08fr;gap:44px;align-items:center;padding:36px 0 40px}
+.eyebrow{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+h1{font-size:clamp(38px,5.6vw,62px);line-height:1.02;letter-spacing:-0.035em;margin:0 0 18px;font-weight:650}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 14px;max-width:34em}
+.who{margin:0 0 24px;padding-left:12px;border-left:2px solid var(--accent);color:var(--text);font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 18px;border-radius:var(--r);font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:background-color 120ms var(--ease),border-color 120ms var(--ease),transform 120ms var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-hover);color:var(--on-accent)}
+.btn-line{background:transparent;color:var(--text);border-color:var(--line-strong)}
+.btn-line:hover{border-color:var(--text);color:var(--text)}
+.fine{font-size:13px;color:var(--faint);margin:0}
+.shot{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.04)}
+.shot .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.shot .bar i{width:8px;height:8px;border-radius:50%;background:var(--line-strong);display:block}
+.shot .bar span{margin-left:8px;font:12px/1 var(--mono);color:var(--faint)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:12px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-lg);margin:0;overflow:hidden}
+.facts div{padding:14px 16px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts dt{font:500 11px/1 var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.facts dd{margin:0;font-size:15px;font-weight:600}
+section{padding:56px 0;border-top:1px solid var(--line)}
+#see{border-top:0}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-0.02em;margin:0 0 10px;font-weight:650}
+h3{font-size:16px;font-weight:600;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:42em}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.gallery figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.gallery figure{grid-column:span 2}
+.gallery figure:nth-child(-n+2){grid-column:span 3}
+.gallery a{display:block}
+.gallery img{display:block;width:100%;height:auto;transition:opacity 120ms var(--ease)}
+.gallery a:hover img{opacity:0.92}
+.gallery figcaption{padding:12px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.gallery .n{font:500 12px/1 var(--mono);color:var(--accent);margin-right:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.card li:first-of-type{border-top:0;padding-top:2px}
+.card li b{color:var(--text);font-weight:600}
+.tag{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.prose{max-width:46em}
+.prose p{color:var(--muted);margin:0 0 14px}
+.prose p b,.prose li b{color:var(--text);font-weight:600}
+.prose ul{color:var(--muted);margin:0 0 14px;padding-left:20px}
+.prose li{margin:0 0 6px}
+.wide{max-width:780px;margin:28px auto 0}
+.after{margin:20px 0 0;color:var(--muted);font-size:14px}
+.limits{columns:2;column-gap:32px;padding:0;margin:0;list-style:none}
+.limits li{break-inside:avoid;padding:0 0 14px;color:var(--muted);font-size:14px}
+.limits li b{color:var(--text);font-weight:600}
+.table{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:11px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+thead th{border-top:0;background:var(--surface);font-weight:600;color:var(--text)}
+thead th:last-child{color:var(--accent)}
+tbody td:first-child{color:var(--muted)}
+td:not(:first-child),th:not(:first-child){width:24%}
+.buy{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.buy h3{margin:0 0 12px;font-size:18px}
+.buy p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.buy p:last-child{margin:0}
+.buy .price b{color:var(--text);font-size:20px;font-weight:650;letter-spacing:-0.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tm{font-size:12px;color:var(--faint);max-width:60em;margin:0}
+.tm b{color:var(--muted);font-weight:600}
+footer.foot{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+footer.foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:0 0 12px}
+footer.foot a{color:var(--muted);text-decoration:none}
+footer.foot a:hover{color:var(--text);text-decoration:underline}
+footer.foot p{margin:0}
+.made{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.made i{width:8px;height:8px;border-radius:50%;background:var(--mark);display:inline-block}
+@media (max-width:880px){.gallery{grid-template-columns:1fr 1fr}.gallery figure{grid-column:auto}.gallery figure:first-child{grid-column:1/-1}.gallery figure:nth-child(2){grid-column:auto}.hero{grid-template-columns:1fr;gap:28px;padding-top:20px}.grid3{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.limits{columns:1}}
+@media (max-width:560px){.wrap{padding:0 18px}nav.links{gap:4px 14px}nav.links a{font-size:13px}.gallery,.grid2,.grid3{grid-template-columns:1fr}.gallery figure,.gallery figure:nth-child(-n+2){grid-column:auto}.ctas .btn{flex:1 1 100%}section{padding:44px 0}th,td{padding:10px 10px}td:not(:first-child),th:not(:first-child){width:27%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.gallery img{transition:none}}
 </style>
 </head>
 <body>
-<header>
-<a class="brand" href="https://threadkeep.skillmerc.com/">Threadkeep</a>
-<nav><a href="#projects">Projects</a><a href="#what">What it does</a><a href="#pro">Free and Pro</a><a href="#privacy">Privacy</a><a href="https://skillmerc.com/">SKILLMERC</a></nav>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="https://threadkeep.skillmerc.com/"><img src="https://skillmerc.com/assets/store/threadkeep-311.png" alt="" width="28" height="28">Threadkeep</a>
+<nav class="links" aria-label="On this page"><a href="#projects">Projects</a><a href="#what">What it does</a><a href="#pro">Free and Pro</a><a href="#privacy">Privacy</a><a href="https://skillmerc.com/threadkeep/help/">Help</a></nav>
 </header>
+
 <main>
-<h1>Every AI, one project.</h1>
-<p class="lead">Chats from ChatGPT, Claude, Gemini and DeepSeek go into one project with a short brief: the goal, what you decided, what is still open. Start a new chat, and one click brings the project in.</p>
-<p>Threadkeep still saves, searches and exports your chats as Markdown, text, JSON, PDF or Word. On Firefox and Chrome. Everything stays in your browser.</p>
-<p class="pills"><span>Free on Firefox</span><span>Free on Chrome</span><span>Stays in your browser</span></p>
-<p>
-<a class="cta" href="https://addons.mozilla.org/firefox/addon/threadkeep-deepseek/">Add to Firefox, free</a>
-<a class="cta" href="https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec">Add to Chrome, free</a>
-<a class="cta alt" href="mailto:kyle@skillmerc.com">Ask a question</a>
-</p>
-<figure class="shot"><img src="https://skillmerc.com/threadkeep/tk3-bring-landed.png" alt="Threadkeep 3 after Bring, in a new chat: the chat box holds the brief of the project &quot;Pricing page redesign&quot; (Goal, Decided, Open), and a note under it reads &quot;Caught up: 80 words in the box. Add your question and send.&quot;" width="1280" height="800" decoding="async"><figcaption>A new chat, already caught up: one click put the project brief in the box. You add your question and press send.</figcaption></figure>
-
-<div class="note">
-<p>Threadkeep is on Firefox Add-ons, free to install: <a href="https://addons.mozilla.org/firefox/addon/threadkeep-deepseek/">addons.mozilla.org/firefox/addon/threadkeep-deepseek</a>. It keeps the AI chats you want in a library inside your browser, and saves any of them as a file. For use with ChatGPT, Claude, Grok, Gemini&trade; (and Gemini Notebook&trade;, formerly known as NotebookLM&trade;) and DeepSeek.</p>
-<p>Threadkeep is on the Chrome Web Store too, free to install: <a href="https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec">chromewebstore.google.com/detail/threadkeep-ai-chat-export</a>.</p>
+<div class="hero">
+<div>
+<p class="eyebrow">Firefox and Chrome extension</p>
+<h1>Every AI, <em>one project.</em></h1>
+<p class="lead">Keep your chats from ChatGPT, Claude and Gemini in one project with a short brief: the goal, what you decided, what is still open. Start a new chat, and one click brings the project in.</p>
+<p class="who" id="who">For people who do real work in AI chats and want to find it again.</p>
+<p class="ctas"><a class="btn btn-primary" href="https://addons.mozilla.org/firefox/addon/threadkeep-deepseek/">Add to Firefox, free</a><a class="btn btn-line" href="https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec">Add to Chrome, free</a></p>
+<p class="fine">Free to install. Pro from USD 4.99 a month, USD 29 a year or USD 59 once. Everything stays in your browser.</p>
+</div>
+<figure class="shot">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>New chat</span></div>
+<img src="https://skillmerc.com/threadkeep/tk3-bring-landed.png" alt="Threadkeep 3 after Bring, in a new chat: the chat box holds the brief of the project &quot;Pricing page redesign&quot; (Goal, Decided, Open), and a note under it reads &quot;Caught up: 80 words in the box. Add your question and send.&quot;" width="1280" height="800" decoding="async" fetchpriority="high">
+<figcaption>A new chat, already caught up: one click put the project brief in the box. You add your question and press send.</figcaption>
+</figure>
 </div>
 
+<dl class="facts">
+<div><dt>Firefox Add-ons</dt><dd>Version 3.1.1</dd></div>
+<div><dt>Chrome Web Store</dt><dd>Version 3.0.1</dd></div>
+<div><dt>Saves as</dt><dd>Markdown, text, JSON, PDF, Word</dd></div>
+<div><dt>Your chats</dt><dd>Stay in your browser</dd></div>
+</dl>
+
+<section id="see">
 <h2>See it working</h2>
-<div class="shots">
-<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/1.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/1.jpg" alt="Import your coding sessions and pick up where you left off." loading="lazy"></a><figcaption>Import your coding sessions and pick up where you left off.</figcaption></figure>
-<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/2.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/2.jpg" alt="Three steps to your first project: make it, save a chat, bring it into a new chat." loading="lazy"></a><figcaption>Three steps to your first project: make it, save a chat, bring it into a new chat.</figcaption></figure>
-<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/3.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/3.jpg" alt="Choose the project and folder, then import in one click." loading="lazy"></a><figcaption>Choose the project and folder, then import in one click.</figcaption></figure>
-<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/4.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/4.jpg" alt="Waiting coding sessions show up right in your library." loading="lazy"></a><figcaption>Waiting coding sessions show up right in your library.</figcaption></figure>
-<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/5.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/5.jpg" alt="Sessions are grouped by tool, with secrets already removed." loading="lazy"></a><figcaption>Sessions are grouped by tool, with secrets already removed.</figcaption></figure>
+<p class="sub">Screens from Threadkeep 3.1.1, the Firefox version (Chrome is on 3.0.1, which has no import screen). Importing coding sessions also needs our free threadkeep-mcp command: <a href="https://skillmerc.com/threadkeep/help/import-coding-sessions/">how to import</a>. Click a picture to see it full size.</p>
+<div class="gallery">
+<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/1.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/1.jpg" alt="Import your coding sessions and pick up where you left off." width="1280" height="800" loading="lazy" decoding="async"></a><figcaption><span class="n">01</span>Import your coding sessions and pick up where you left off.</figcaption></figure>
+<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/2.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/2.jpg" alt="Three steps to your first project: make it, save a chat, bring it into a new chat." width="1280" height="800" loading="lazy" decoding="async"></a><figcaption><span class="n">02</span>Three steps to your first project: make it, save a chat, bring it into a new chat.</figcaption></figure>
+<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/3.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/3.jpg" alt="Choose the project and folder, then import in one click." width="1280" height="800" loading="lazy" decoding="async"></a><figcaption><span class="n">03</span>Choose the project and folder, then import in one click.</figcaption></figure>
+<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/4.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/4.jpg" alt="Waiting coding sessions show up right in your library." width="1280" height="800" loading="lazy" decoding="async"></a><figcaption><span class="n">04</span>Waiting coding sessions show up right in your library.</figcaption></figure>
+<figure><a href="https://skillmerc.com/assets/shots/threadkeep-311/5.jpg"><img src="https://skillmerc.com/assets/shots/threadkeep-311/5.jpg" alt="Sessions are grouped by tool, with secrets already removed." width="1280" height="800" loading="lazy" decoding="async"></a><figcaption><span class="n">05</span>Sessions are grouped by tool, with secrets already removed.</figcaption></figure>
 </div>
+</section>
 
-<h2 id="projects">Projects, new in version 3</h2>
-<p>Version 3 is on Firefox and Chrome. It keeps your chats in projects, with folders inside them.</p>
-<ul>
-<li><strong>One project, every AI.</strong> Chats from ChatGPT, Claude, Gemini and the other sites sit side by side in one project.</li>
-<li><strong>A short brief</strong> in three parts: Goal, Decided and Open. Type it, or press "Wrap up" at the end of a chat: Threadkeep places a ready-made request in the chat box, you send it, and the answer becomes the new brief when you press "Save brief". The last 10 briefs are kept, so you can undo.</li>
-<li><strong>Bring a project, its folders included, into a new chat in one click:</strong> the brief only, the brief and key chats, or everything as one file, each with its word count.</li>
-<li><strong>You press send.</strong> Threadkeep places text, or a file where the site allows it, in the chat box. It never sends a message for you: you decide whether to press send. When Threadkeep attaches a file, some AI sites start uploading it to their own servers as soon as it is in the box, before you press send.</li>
-<li><strong>Open in all (Pro):</strong> start a new chat on up to four AI sites at once, with the project placed in each chat box.</li>
-<li><strong>Keep (Pro):</strong> while a project is on, each chat you write in is saved into it, or into the folder inside it you pick, and kept up to date. It starts only when you agree, and you can pause it or turn it off from the Threadkeep button by the chat box.</li>
-<li>When you update, your folders become projects and their subfolders stay as folders inside them. Nothing is renamed, and every chat stays where it was.</li>
-</ul>
-<figure class="shot"><img src="https://skillmerc.com/threadkeep/tk3-wrapup-saved.png" alt="Threadkeep 3 after Wrap up, at the end of a chat about a pricing page: the request to update the brief of the project &quot;Pricing page redesign&quot; is in the chat, and a note by the chat box reads &quot;Brief updated: 3 decided, 1 open.&quot; with an Undo button." width="1280" height="800" loading="lazy" decoding="async"><figcaption>Wrap up, saved: the brief now holds what you decided and what is still open. Undo brings back the brief you had before.</figcaption></figure>
-<p>Also new in version 3: a settings page and toolbar menu, and the interface in German, French, Spanish and Portuguese (Brazil).</p>
+<section id="projects">
+<h2>Projects, new in version 3</h2>
+<p class="sub">Version 3 is on Firefox and Chrome. It keeps your chats in projects, with folders inside them.</p>
+<div class="grid3">
+<div class="card"><h3>One project, every AI</h3><p>Chats from ChatGPT, Claude, Gemini and the other sites sit side by side in one project.</p></div>
+<div class="card"><h3>A short brief</h3><p>In three parts: Goal, Decided and Open. Type it, or press "Wrap up" at the end of a chat: Threadkeep places a ready-made request in the chat box, you send it, and the answer becomes the new brief when you press "Save brief". The last 10 briefs are kept, so you can undo.</p></div>
+<div class="card"><h3>Bring it in, one click</h3><p>Bring a project, its folders included, into a new chat: the brief only, the brief and key chats, or everything as one file, each with its word count.</p></div>
+<div class="card"><h3>You press send</h3><p>Threadkeep places text, or a file where the site allows it, in the chat box. It never sends a message for you: you decide whether to press send. When Threadkeep attaches a file, some AI sites start uploading it to their own servers as soon as it is in the box, before you press send.</p></div>
+<div class="card"><h3>Open in all <span class="tag">Pro</span></h3><p>Start a new chat on up to four AI sites at once, with the project placed in each chat box.</p></div>
+<div class="card"><h3>Keep <span class="tag">Pro</span></h3><p>While a project is on, each chat you write in is saved into it, or into the folder inside it you pick, and kept up to date. It starts only when you agree, and you can pause it or turn it off from the Threadkeep button by the chat box.</p></div>
+</div>
+<figure class="shot wide">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Wrap up</span></div>
+<img src="https://skillmerc.com/threadkeep/tk3-wrapup-saved.png" alt="Threadkeep 3 after Wrap up, at the end of a chat about a pricing page: the request to update the brief of the project &quot;Pricing page redesign&quot; is in the chat, and a note by the chat box reads &quot;Brief updated: 3 decided, 1 open.&quot; with an Undo button." width="1280" height="800" loading="lazy" decoding="async">
+<figcaption>Wrap up, saved: the brief now holds what you decided and what is still open. Undo brings back the brief you had before.</figcaption>
+</figure>
+<p class="after">When you update, your folders become projects and their subfolders stay as folders inside them. Nothing is renamed, and every chat stays where it was. Also new in version 3: a settings page and toolbar menu, and the interface in German, French, Spanish and Portuguese (Brazil).</p>
+</section>
 
-<h2 id="what">What it does</h2>
+<section id="what">
+<h2>What it does</h2>
+<div class="prose">
 <p>Threadkeep is a browser extension by SKILLMERC. It saves the AI conversation you have open in your tab to a library in your browser or to a file on your own computer.</p>
 <p>Open a conversation and click the Export button on the page, or the toolbar button. The first time, a short notice says what is read. Nothing is read until you click "I agree".</p>
 <p>Press "Save to library" to keep a copy. Save the same conversation again later and the copy is updated. Or pick a format and save it to your computer straight away: Markdown, plain text, JSON, PDF, Word, or copy to the clipboard.</p>
-<p><strong>The library:</strong></p>
-<ul>
-<li>Search the text of everything you saved. Results show a short snippet, and you can filter by site.</li>
-<li>Projects, folders, pins and tags. Sort conversations into projects, with folders inside them (see Projects above). Pin the ones you use most. Add tags and filter by tag.</li>
-<li>Open the original conversation on its site with one click.</li>
-<li>Back up and restore. Back up the whole library to one file and restore it later. A restore adds the chats that are new, replaces a chat you already have with its copy in the file, and keeps every other saved chat.</li>
-</ul>
-<p><strong>The export:</strong></p>
-<ul>
-<li>Real text in PDFs. PDF goes through your browser's own "Save as PDF", so the text can be selected and searched. Word too: a real .docx file with headings, lists, tables and code kept.</li>
-<li>Code, tables and links. Code blocks keep their indentation, tables stay tables, lists and links stay. On DeepSeek, maths keeps its LaTeX and the reasoning section can be included or left out.</li>
-<li>Both sides. The panel says how many of your messages and replies it saved. If a site has changed its page and something may be missing, it tells you. On very long conversations, check that count.</li>
-<li>One short line on Free files. On the Free plan, Markdown, text, Word and PDF files end with a "Saved with Threadkeep" line and a link, below your chat. Your chat text is not changed. Turn the line off in Settings. JSON files, copied text and Pro files never have it.</li>
-</ul>
+</div>
+<div class="grid2">
+<div class="card"><h3>The library</h3><ul>
+<li><b>Search</b> the text of everything you saved. Results show a short snippet, and you can filter by site.</li>
+<li><b>Projects, folders, pins and tags.</b> Sort conversations into projects, with folders inside them (see Projects above). Pin the ones you use most. Add tags and filter by tag.</li>
+<li><b>Open the original</b> conversation on its site with one click.</li>
+<li><b>Back up and restore.</b> Back up the whole library to one file and restore it later. A restore adds the chats that are new, replaces a chat you already have with its copy in the file, and keeps every other saved chat.</li>
+</ul></div>
+<div class="card"><h3>The export</h3><ul>
+<li><b>Real text in PDFs.</b> PDF goes through your browser's own "Save as PDF", so the text can be selected and searched. Word too: a real .docx file with headings, lists, tables and code kept.</li>
+<li><b>Code, tables and links.</b> Code blocks keep their indentation, tables stay tables, lists and links stay. On DeepSeek, maths keeps its LaTeX and the reasoning section can be included or left out.</li>
+<li><b>Both sides.</b> The panel says how many of your messages and replies it saved. If a site has changed its page and something may be missing, it tells you. On very long conversations, check that count.</li>
+<li><b>One short line on Free files.</b> On the Free plan, Markdown, text, Word and PDF files end with a "Saved with Threadkeep" line and a link, below your chat. Your chat text is not changed. Turn the line off in Settings. JSON files, copied text and Pro files never have it.</li>
+</ul></div>
+</div>
+</section>
 
-<h2 id="privacy">What stays on your device: everything</h2>
-<p>Conversations are read in your browser. Saved ones stay in your browser and files go to your computer. Nothing is sent to us, and nothing goes to anyone else except what you bring into an AI chat yourself. We run no server that could receive them. No account, no analytics, no ads, no tracking.</p>
-<p>It reads only the conversation you have open, when you open its panel, export or save. It also reads while Keep is on, and to find the answer to a Wrap up request. It does not use your login to fetch anything in the background.</p>
-<p>The current version in each store works on chat.deepseek.com, gemini.google.com and notebook.google.com, and on chatgpt.com, claude.ai and grok.com only after you allow them (see Browsers below). It asks for access to no other site.</p>
-<p>One thing is sent, and only if you buy Pro and activate a license key: the key and a random ID for this browser go to Freemius, our payment and licensing provider, to check the license (on activation also the extension version, and the browser and system name; in Firefox only if you allow technical data). Firefox asks for your permission first. Nothing about your chats is included.</p>
-<p>Removing the extension deletes your library from the browser. Back it up first if you want to keep it.</p>
-<p>Full details: <a href="https://skillmerc.com/privacy/threadkeep/">Threadkeep privacy policy</a>.</p>
+<section id="privacy">
+<h2>What stays on your device: everything</h2>
+<p class="sub">Conversations are read in your browser. Saved ones stay in your browser and files go to your computer. Nothing is sent to us, and nothing goes to anyone else except what you bring into an AI chat yourself. We run no server that could receive them. No account, no analytics, no ads, no tracking.</p>
+<ul class="limits">
+<li><b>It reads only the conversation you have open,</b> when you open its panel, export or save. It also reads while Keep is on, and to find the answer to a Wrap up request. It does not use your login to fetch anything in the background.</li>
+<li><b>It asks for access to no other site.</b> The current version in each store works on chat.deepseek.com, gemini.google.com and notebook.google.com, and on chatgpt.com, claude.ai and grok.com only after you allow them (see Browsers below).</li>
+<li><b>One thing is sent, and only if you buy Pro and activate a license key:</b> the key and a random ID for this browser go to Freemius, our payment and licensing provider, to check the license (on activation also the extension version, and the browser and system name; in Firefox only if you allow technical data). Firefox asks for your permission first. Nothing about your chats is included.</li>
+<li><b>Removing the extension deletes your library</b> from the browser. Back it up first if you want to keep it.</li>
+<li><b>Full details:</b> <a href="https://skillmerc.com/privacy/threadkeep/">Threadkeep privacy policy</a>.</li>
+</ul>
+</section>
 
-<h2 id="pro">Free and Pro</h2>
+<section id="pro">
+<h2>Free and Pro</h2>
+<p class="sub">Pro is for when you keep more chats, or want Keep and Open in all.</p>
+<div class="table">
 <table>
-<tr><th></th><th>Free</th><th>Pro</th></tr>
+<thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+<tbody>
 <tr><td>Saved conversations</td><td>100</td><td>No limit</td></tr>
 <tr><td>Projects</td><td>3</td><td>No limit</td></tr>
 <tr><td>Folders and tags (subfolders count as folders, and projects count too)</td><td>5 folders, 5 different tags</td><td>No limit</td></tr>
@@ -131,33 +242,45 @@ footer{padding:40px 20px 60px;color:#999;font-size:15px;border-top:1px solid #22
 <tr><td>PDF and Word</td><td>3 exports a day</td><td>No limit</td></tr>
 <tr><td>ZIP export of a project with its folders, or of a search result: one Markdown file per conversation, plus an index</td><td>No</td><td>Yes</td></tr>
 <tr><td>"Continue in a new chat": the chat split into paste-ready parts with a handover note</td><td>No</td><td>Yes</td></tr>
+</tbody>
 </table>
-<p>Pro price: USD 4.99 a month, USD 29 a year, or USD 59 once, for one browser. One license works on every supported site. There is no trial; the free version is the trial, so install it first. Monthly and yearly plans renew until you cancel, which you can do at any time in your Freemius account (customers.freemius.com) or by emailing us.</p>
-<p>Pro is sold by SKILLMERC (Pty) Ltd through Freemius, which takes the payment and emails your license key. The checkout shows the total before you pay. Refund within 14 days of purchase, no questions asked. Renewal payments are not refunded.</p>
+</div>
+<div class="buy" id="get-pro">
+<h3>Pro: one license, one browser</h3>
+<p class="price"><b>USD 4.99</b> a month, <b>USD 29</b> a year, or <b>USD 59</b> once, for one browser.</p>
+<p>One license works on every supported site. There is no trial; the free version is the trial, so install it first. Monthly and yearly plans renew until you cancel, which you can do at any time in your Freemius account (customers.freemius.com) or by emailing us.</p>
+<p>Pro is sold by SKILLMERC (Pty) Ltd through Freemius, which takes the payment and emails your license key. The checkout shows the total before you pay. Refund within 14 days of purchase, no questions asked. Renewal payments are not refunded. <a href="https://skillmerc.com/support/">Refund policy</a>.</p>
 <p>After you buy, open the extension's settings page ("Pro and license" in the panel), paste the license key from your purchase email and click Activate. If a purchase or a license key does not work, email us and we will put it right.</p>
 <p>Have a deal code? <a href="https://skillmerc.com/threadkeep/redeem/">Redeem it here</a>.</p>
+</div>
+</section>
 
-<h2>Browsers</h2>
-<p>Firefox: available on Firefox Add-ons: <a href="https://addons.mozilla.org/firefox/addon/threadkeep-deepseek/">Add to Firefox, free</a>.</p>
-<p>Chrome: available on the Chrome Web Store: <a href="https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec">Add to Chrome, free</a>.</p>
-<p>Version in each store, checked 2 December 2026: Firefox 3.1.1 (published 2 December 2026), Chrome 3.0.1 (published 1 December 2026).</p>
-<p>Which sites the current version in each store works on:</p>
-<ul>
-<li>DeepSeek (chat.deepseek.com), Gemini (gemini.google.com) and Gemini Notebook (notebook.google.com).</li>
-<li>ChatGPT (chatgpt.com), Claude (claude.ai) and Grok (grok.com) on request: it asks for nothing at install, and works there after you click its toolbar button on that tab, or after you allow the site in its settings. You can turn each of the three off again.</li>
+<section id="browsers">
+<h2>Browsers and sites</h2>
+<ul class="limits">
+<li><b>Firefox:</b> available on Firefox Add-ons: <a href="https://addons.mozilla.org/firefox/addon/threadkeep-deepseek/">addons.mozilla.org/firefox/addon/threadkeep-deepseek</a>.</li>
+<li><b>Chrome:</b> available on the Chrome Web Store: <a href="https://chromewebstore.google.com/detail/threadkeep-ai-chat-export/ljgbggaigllccpkekifimabljmneaiec">chromewebstore.google.com/detail/threadkeep-ai-chat-export</a>.</li>
+<li>Version in each store, checked 2 December 2026: Firefox 3.1.1 (published 2 December 2026), Chrome 3.0.1 (published 1 December 2026).</li>
+<li><b>Works on</b> DeepSeek (chat.deepseek.com), Gemini&trade; (gemini.google.com) and Gemini Notebook&trade; (notebook.google.com, formerly known as NotebookLM&trade;).</li>
+<li><b>On request:</b> ChatGPT (chatgpt.com), Claude (claude.ai) and Grok (grok.com). It asks for nothing at install, and works there after you click its toolbar button on that tab, or after you allow the site in its settings. You can turn each of the three off again.</li>
+<li><b>Not saved:</b> pictures (a picture stays as a short line, or as a link in Markdown), uploaded files, and the content of Claude artifacts (a title line is kept). In a notebook, only the chat is read, not your sources or notes.</li>
+<li><b>Guides:</b> <a href="https://skillmerc.com/threadkeep/help/">skillmerc.com/threadkeep/help</a>.</li>
+<li><b>Support:</b> email <a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a>. A person reads it.</li>
 </ul>
-<p>Not saved: pictures (a picture stays as a short line, or as a link in Markdown), uploaded files, and the content of Claude artifacts (a title line is kept). In a notebook, only the chat is read, not your sources or notes.</p>
-<p>Guides: <a href="https://skillmerc.com/threadkeep/help/">skillmerc.com/threadkeep/help</a>.</p>
+</section>
 
-<h2>Support</h2>
-<p>Email <a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a>. A person reads it.</p>
-
-<h2>Not affiliated with OpenAI, Anthropic, Google, DeepSeek or xAI</h2>
-<p>Threadkeep is an independent tool by SKILLMERC (PTY) LTD. It is not made by, endorsed by or affiliated with OpenAI, Anthropic, Google, DeepSeek, SpaceXSI or xAI. ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic, PBC. Grok is a trademark of SpaceX Super Intelligence LLC (SpaceXSI). DeepSeek is a trademark of its owner. Gemini, Gemini Notebook and NotebookLM are trademarks of Google LLC. Use of these trademarks is subject to Google Permissions.</p>
+<section id="notice">
+<p class="tm"><b>Not affiliated with OpenAI, Anthropic, Google, DeepSeek or xAI.</b> Threadkeep is an independent tool by SKILLMERC (PTY) LTD. It is not made by, endorsed by or affiliated with OpenAI, Anthropic, Google, DeepSeek, SpaceXSI or xAI. ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic, PBC. Grok is a trademark of SpaceX Super Intelligence LLC (SpaceXSI). DeepSeek is a trademark of its owner. Gemini, Gemini Notebook and NotebookLM are trademarks of Google LLC. Use of these trademarks is subject to Google Permissions.</p>
+</section>
 </main>
-<footer>
-<p>Made by <a href="https://skillmerc.com/">SKILLMERC</a>. Also by SKILLMERC: <a href="https://skillmerc.com/list-table-scraper/">List &amp; Table Scraper</a>, a Firefox and Chrome add-on that exports a website table or list to Excel or CSV.</p>
-<p><a href="https://skillmerc.com/privacy/threadkeep/">Privacy</a> &middot; <a href="https://skillmerc.com/threadkeep/redeem/">Redeem a deal code</a> &middot; <a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></p>
+
+<footer class="foot">
+<div class="row">
+<span class="made"><i aria-hidden="true"></i><span>Made by <a href="https://skillmerc.com/">SKILLMERC</a></span></span>
+<span><a href="https://skillmerc.com/threadkeep/">Full page</a> &middot; <a href="https://skillmerc.com/threadkeep/help/">Help</a> &middot; <a href="https://skillmerc.com/privacy/threadkeep/">Privacy</a> &middot; <a href="https://skillmerc.com/support/">Refunds and support</a> &middot; <a href="https://skillmerc.com/threadkeep/redeem/">Redeem a deal code</a> &middot; <a href="mailto:kyle@skillmerc.com">kyle@skillmerc.com</a></span>
+</div>
+<p>Also by SKILLMERC: <a href="https://skillmerc.com/list-table-scraper/">List &amp; Table Scraper</a>, a Firefox and Chrome add-on that exports a website table or list to Excel or CSV.</p>
 </footer>
+</div>
 </body>
 </html>
